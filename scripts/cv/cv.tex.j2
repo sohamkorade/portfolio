@@ -31,10 +31,12 @@
 \newcommand{\cvsubsection}[1]{%
   \vspace{4pt}\par\noindent\textbf{#1}\par\nopagebreak[4]\vspace{2pt}\nopagebreak[4]}
 
-% Bold title left, date right; italic subtitle left, location right.
+% Bold title left, date right; italic subtitle left, italic location right.
+% The subtitle column wraps before it can run into the location.
 \newcommand{\cventry}[4]{%
   \noindent\textbf{#1}\hfill{#2}\par
-  \noindent\textit{#3}\hfill{#4}\par
+  \noindent\begin{tabular*}{\linewidth}{@{}p{0.7\linewidth}@{\extracolsep{\fill}}r@{}}%
+  \textit{#3} & \textit{#4}\end{tabular*}\par
   \vspace{2pt}}
 
 % Space between consecutive entries.
@@ -135,7 +137,9 @@
 <% for group in work_groups %>
 \cvsection{<<group.title|tex>>}
 <% for w in group.entries %>
-\cventry{<% if w.url %>\href{<<w.url|url>>}{<<w.name|tex>>}<% else %><<w.name|tex>><% endif %>}{<<w.dates|tex>>}{<<w.position|linkify(w.links)>>}{<<w.location|tex>>}
+<# Research blocks add the summary (e.g. the supervisor) after the position. #>
+<% if w.category == 'research' and w.summary %><% set subtitle = w.position ~ ', ' ~ w.summary %><% else %><% set subtitle = w.position %><% endif %>
+\cventry{<% if w.url %>\href{<<w.url|url>>}{<<w.name|tex>>}<% else %><<w.name|tex>><% endif %>}{<<w.dates|tex>>}{<<subtitle|linkify(w.links)>>}{<<w.location|tex>>}
 <<bullets(w.highlights, w.links)>>
 <<topics(w.topics, w.links)>>
 \cvgap

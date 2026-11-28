@@ -93,8 +93,9 @@ upstream TeX Live. See `/usr/share/doc/texlive-base/README.tlmgr-on-Debian.md`.
   Experience by `category` (`research` or `industry`; anything else counts as
   industry), that covers the position, each highlight, and each
   `topics` entry (`{title, highlights}`, shown as a bold title with bullets)
-  (the PDF does not print `summary` for work entries, so text only there is
-  not shown). Education links its highlights and projects link their summary.
+  Research entries also print `summary` after the position (for example the
+  supervisor); industry entries do not print it, so text only there is not shown.
+  Locations are printed in italics on the right of each entry's subtitle line. Education links its highlights and projects link their summary.
 - **Publications:** `url` links the title, `venueUrl` links the venue, and
   `authors` is optional. Names matching `SELF_NAMES` in `build_cv.py` are underlined.
 - **Achievements:** `awards` entries are grouped by `category`: `funding`
