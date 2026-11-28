@@ -1,0 +1,146 @@
+% Generated from assets/json/resume.json by scripts/cv/build_cv.py. Do not edit the output by hand.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.7in]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}
+\hypersetup{pdftitle={CV - <<name|tex>>},pdfauthor={<<name|tex>>}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+\newcommand{\cvsection}[1]{%
+  \vspace{8pt}\par
+  {\large\bfseries\MakeUppercase{#1}}\par
+  \vspace{-2pt}\noindent\rule{\linewidth}{0.4pt}\par
+  \vspace{2pt}}
+
+\newcommand{\cventry}[4]{%
+  \noindent\textbf{#1}\hfill{#2}\par
+  \noindent\textit{#3}\hfill{#4}\par
+  \vspace{2pt}}
+
+\newenvironment{cvitems}{%
+  \begin{itemize}
+    \setlength{\itemsep}{0pt}
+    \setlength{\parsep}{0pt}
+    \setlength{\topsep}{1pt}
+    \setlength{\leftmargin}{1.2em}}{%
+  \end{itemize}}
+
+<% macro bullets(items) %>
+<% if items %>
+\begin{cvitems}
+<% for item in items %>
+  \item <<item|tex>>
+<% endfor %>
+\end{cvitems}
+<% endif %>
+<% endmacro %>
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries <<name|tex>>}\par
+  \vspace{3pt}
+  <<role|tex>>\par
+  <% if place %><<place|tex>>\par<% endif %>
+  \vspace{3pt}
+  <% for url, label in contacts %>\href{<<url|url>>}{<<label|tex>>}<% if not loop.last %> \textbullet\ <% endif %><% endfor %>
+\end{center}
+
+<% if summary %>
+\cvsection{Profile}
+<<summary|tex>>
+<% endif %>
+
+<% if education %>
+\cvsection{Education}
+<% for e in education %>
+\cventry{<<e.institution|tex>>}{<<e.location|tex>>}{<<e.studyType|tex>><% if e.area %>, <<e.area|tex>><% endif %>}{<<e.dates|tex>>}
+<% if e.score %>Score: <<e.score|tex>>\\
+<% endif %>
+<<bullets(e.highlights)>>
+<% endfor %>
+<% endif %>
+
+<% if work %>
+\cvsection{Experience}
+<% for w in work %>
+\cventry{<% if w.url %>\href{<<w.url|url>>}{<<w.name|tex>>}<% else %><<w.name|tex>><% endif %>}{<<w.location|tex>>}{<<w.position|tex>>}{<<w.dates|tex>>}
+<<bullets(w.highlights)>>
+<% endfor %>
+<% endif %>
+
+<% if publications %>
+\cvsection{Publications}
+\begin{cvitems}
+<% for p in publications %>
+  \item <% if p.authors %><<p.authors|authors>>. <% endif %>\textit{<<p.name|tex>>}. <<p.publisher|tex>><% if p.dates %>, <<p.dates|tex>><% endif %>.<% if p.url %> \href{<<p.url|url>>}{[link]}<% endif %>
+<% endfor %>
+\end{cvitems}
+<% endif %>
+
+<% if talks %>
+\cvsection{Talks}
+\begin{cvitems}
+<% for t in talks %>
+  \item <<t.title|tex>>. <<t.event|tex>>, <<t.dates|tex>>.<% if t.url %> \href{<<t.url|url>>}{[link]}<% endif %>
+<% endfor %>
+\end{cvitems}
+<% endif %>
+
+<% if awards %>
+\cvsection{Awards and Honors}
+\begin{cvitems}
+<% for a in awards %>
+  \item \textbf{<<a.title|tex>>}<% if a.dates %> (<<a.dates|tex>>)<% endif %><% if a.summary %>. <<a.summary|tex>><% endif %>
+<% endfor %>
+\end{cvitems}
+<% endif %>
+
+<% if projects %>
+\cvsection{Projects}
+\begin{cvitems}
+<% for p in projects %>
+  \item \textbf{<<p.name|tex>>}. <<p.summary|linkify(p.links)>>
+<% endfor %>
+\end{cvitems}
+<% endif %>
+
+<% if volunteer %>
+\cvsection{Volunteering and Service}
+<% for v in volunteer %>
+\cventry{<<v.organization|tex>>}{<<v.dates|tex>>}{<<v.position|tex>>}{}
+<% endfor %>
+<% endif %>
+
+<% if skills %>
+\cvsection{Skills}
+\begin{cvitems}
+<% for s in skills %>
+  \item \textbf{<<s.name|tex>>}: <<s.keywords|join(', ')|tex>>
+<% endfor %>
+\end{cvitems}
+<% endif %>
+
+<% if interests %>
+\cvsection{Interests}
+\begin{cvitems}
+<% for i in interests %>
+  \item \textbf{<<i.name|tex>>}: <<i.keywords|join(', ')|tex>>
+<% endfor %>
+\end{cvitems}
+<% endif %>
+
+<% if languages %>
+\cvsection{Languages}
+\begin{cvitems}
+<% for l in languages %>
+  \item <<l.language|tex>><% if l.fluency %> (<<l.fluency|tex>>)<% endif %>
+<% endfor %>
+\end{cvitems}
+<% endif %>
+
+\end{document}
