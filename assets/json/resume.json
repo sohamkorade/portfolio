@@ -246,12 +246,37 @@
       "summary": "Computed graphic complexity metrics for Telugu aksharas and analyzed their relationship to orthographic neighborhood size."
     }
   ],
-  "awards": [
+  "talks": [
     {
-      "title": "Talk at ADCx India 2026",
-      "date": "2026-03",
-      "summary": "Raga as Data: Symbolic Music Representations for Analysis, Visualization & Audio Tools."
+      "title": "Modeling, Visualizing, and Interacting with Raga Structure Using Symbolic Music Representations",
+      "event": "Workshop on Audio & Music Signal Processing (pre-ICASSP 2026), Universitat Pompeu Fabra, Barcelona",
+      "date": "2026-05-02",
+      "url": "https://www.upf.edu/web/mtg/workshop-on-audio-music-signal-processing",
+      "summary": "With Suswara Pochampally."
     },
+    {
+      "title": "Raga as Data: Symbolic Music Representations for Analysis, Visualization & Audio Tools",
+      "event": "ADCx India 26, Bengaluru",
+      "date": "2026-03-29",
+      "url": "https://www.youtube.com/watch?v=LPiOnLAbZDA"
+    },
+    {
+      "title": "Graphic Complexity and Orthographic Neighbors: Observations based on Telugu Writing System",
+      "event": "Data Modelling, IIIT Hyderabad",
+      "date": "2026-02-20"
+    },
+    {
+      "title": "How Do Computers See Music? (vs Humans)",
+      "event": "Music Language Creativity, IIIT Hyderabad",
+      "date": "2026-01-09"
+    },
+    {
+      "title": "How Do Computers See Music? (vs Humans)",
+      "event": "Music Workshop, IIIT Hyderabad",
+      "date": "2025-10-03"
+    }
+  ],
+  "awards": [
     {
       "title": "First Place — Megathon 2023 (KonnectNXT)",
       "date": "2023-10",
@@ -327,7 +352,7 @@
   "interests": [
     {
       "name": "Music & Technology",
-      "keywords": ["Computational musicology", "MIR", "Indian classical music", "Audio-AI"]
+      "keywords": ["Computational musicology", "Music Information Retrieval", "Indian classical music", "Audio-AI", "Representation Learning"]
     },
     {
       "name": "Chess",
@@ -336,6 +361,10 @@
     {
       "name": "Languages",
       "keywords": ["Linguistics", "Writing systems"]
+    },
+    {
+      "name": "Computer Science",
+      "keywords": ["Compilers", "Interpreters", "Natural Language Processing"]
     }
   ]
 }
