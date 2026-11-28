@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Build the CV PDF from assets/json/resume.json.
 
-Renders scripts/cv/cv.tex.j2 with Jinja2, compiles it with pdflatex in a
-temporary directory, and writes the result to assets/pdf/cv.pdf.
+Renders cv.tex.j2 with Jinja2, compiles it with lualatex in a
+temporary directory, and writes the result to the path given by --out.
 
-Usage (from the repo root):
-    python3 scripts/cv/build_cv.py --out PATH
+Usage:
+    python3 build_cv.py --out PATH
 
-Requires: python3 with jinja2, and pdflatex (TeX Live).
+Requirements (Python, LuaLaTeX, fonts) are listed in README.md.
 """
 
 import argparse
@@ -18,7 +18,11 @@ import sys
 import tempfile
 from pathlib import Path
 
-from jinja2 import Environment, FileSystemLoader
+try:
+    from jinja2 import Environment, FileSystemLoader
+except ImportError:
+    sys.exit("Missing Python dependency: jinja2 (pip install -r requirements.txt). "
+             "See README.md.")
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "assets" / "json" / "resume.json"
@@ -92,11 +96,11 @@ SELF_NAMES = {"Soham Korade", "Soham G. Korade"}
 
 
 def authors_tex(authors):
-    """Join author names as 'A, B, and C' and bold the CV owner's name."""
+    """Join author names as 'A, B, and C' and underline the CV owner's name."""
     names = []
     for author in authors or []:
         escaped = tex_escape(author)
-        names.append(rf"\textbf{{{escaped}}}" if author in SELF_NAMES else escaped)
+        names.append(rf"\underline{{{escaped}}}" if author in SELF_NAMES else escaped)
     if len(names) <= 2:
         return " and ".join(names)
     return ", ".join(names[:-1]) + ", and " + names[-1]
@@ -122,6 +126,51 @@ def linkify_tex(text, links=None):
     return "".join(out)
 
 
+# FontAwesome 4.7 code points (hex) for the header contacts, keyed by lowercase
+# network name. "location" and "email" are used for the non-profile contacts.
+ICONS = {
+    "location": "F041",
+    "email": "F003",
+    "github": "F09B",
+    "personal website": "F015",
+}
+
+# Profile networks (lowercase) shown in the PDF header; all others are skipped.
+CONTACT_NETWORKS = {"github", "personal website"}
+
+
+# (category value in resume.json "awards", group heading), in display order.
+ACHIEVEMENT_GROUPS = [
+    ("funding", "Funding and Grants"),
+    ("award", "Awards"),
+    ("honor", "Other Honors"),
+]
+
+
+def short_url(url):
+    """'https://www.github.com/me/' -> 'github.com/me'."""
+    for prefix in ("https://", "http://"):
+        if url.startswith(prefix):
+            url = url[len(prefix):]
+    if url.startswith("www."):
+        url = url[4:]
+    return url.rstrip("/")
+
+
+def group_achievements(awards):
+    """Group awards by their 'category' (default: honor), newest first, skipping empty groups."""
+    known = {key for key, _ in ACHIEVEMENT_GROUPS}
+    groups = []
+    for key, title in ACHIEVEMENT_GROUPS:
+        entries = [a for a in awards
+                   if a.get("category", "honor") == key
+                   or (key == "honor" and a.get("category") not in known)]
+        entries.sort(key=lambda a: a.get("date", ""), reverse=True)
+        if entries:
+            groups.append({"title": title, "entries": entries})
+    return groups
+
+
 def fmt_month(value):
     """'2026-09' -> 'Sep. 2026'; '2026' -> '2026'; '' -> ''."""
     if not value:
@@ -142,7 +191,7 @@ def fmt_range(start, end, open_ended_is_present=True):
     else:
         e = ""
     if s and e and e != s:
-        return f"{s} -- {e}"
+        return f"{s} - {e}"
     return s or e
 
 
@@ -158,21 +207,27 @@ def with_dates(items, dates_fn):
 def build_context(data):
     basics = data["basics"]
     location = basics.get("location", {})
-    place = ", ".join(x for x in [location.get("city"), location.get("region")] if x)
+    place = location.get("address") or ", ".join(
+        x for x in [location.get("city"), location.get("region")] if x)
 
     contacts = []
+    if place:
+        contacts.append({"icon": ICONS["location"], "url": "", "label": place})
     if basics.get("email"):
-        contacts.append((f"mailto:{basics['email']}", basics["email"]))
+        contacts.append({"icon": ICONS["email"], "url": f"mailto:{basics['email']}",
+                         "label": basics["email"]})
     for profile in basics.get("profiles", []):
-        if profile.get("url"):
-            contacts.append((profile["url"], profile["network"]))
+        network = profile.get("network", "").lower()
+        if profile.get("url") and network in CONTACT_NETWORKS:
+            contacts.append({"icon": ICONS[network], "url": profile["url"],
+                             "label": short_url(profile["url"])})
 
     work = with_dates(data.get("work", []),
                       lambda w: fmt_range(w.get("startDate", ""), w.get("endDate", "")))
     education = with_dates(data.get("education", []),
                            lambda e: fmt_range(e.get("startDate", ""), e.get("endDate", "")))
     volunteer = with_dates(data.get("volunteer", []),
-                           lambda v: fmt_range(v.get("startDate", ""), "", False))
+                           lambda v: fmt_range(v.get("startDate", ""), v.get("endDate", "")))
     publications = with_dates(
         sorted(data.get("publications", []), key=lambda p: p.get("releaseDate", ""), reverse=True),
         lambda p: fmt_month(p.get("releaseDate", "")))
@@ -182,22 +237,28 @@ def build_context(data):
     awards = with_dates(data.get("awards", []),
                         lambda a: fmt_month(a.get("date", "")))
 
+    # Spoken languages are listed as the last skills row, like the model CV.
+    skills = list(data.get("skills", []))
+    spoken = [f"{l['language']} ({l['fluency']})" if l.get("fluency") else l["language"]
+              for l in data.get("languages", [])]
+    if spoken:
+        skills.append({"name": "Languages", "keywords": spoken})
+
     return {
         "name": basics.get("name", ""),
         "role": basics.get("label", ""),
-        "place": place,
         "summary": basics.get("summary", ""),
         "contacts": contacts,
         "education": education,
         "work": work,
         "publications": publications,
         "talks": talks,
-        "awards": awards,
+        "achievement_groups": group_achievements(awards),
         "projects": data.get("projects", []),
         "volunteer": volunteer,
-        "skills": data.get("skills", []),
+        "skills": skills,
         "interests": data.get("interests", []),
-        "languages": data.get("languages", []),
+        "references": data.get("references", []),
     }
 
 
@@ -223,19 +284,23 @@ def render_tex(context):
 
 
 def compile_pdf(tex_source, out):
+    if shutil.which("lualatex") is None:
+        sys.exit("lualatex not found on PATH. Install TeX Live with LuaLaTeX; "
+                 "see README.md.")
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
         (tmp_dir / "cv.tex").write_text(tex_source, encoding="utf-8")
         # Two passes so hyperref and page references settle.
         for _ in range(2):
             proc = subprocess.run(
-                ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "cv.tex"],
+                ["lualatex", "-interaction=nonstopmode", "-halt-on-error", "cv.tex"],
                 cwd=tmp_dir, capture_output=True, text=True)
             if proc.returncode != 0:
                 log_path = tmp_dir / "cv.log"
                 log = log_path.read_text(errors="replace") if log_path.exists() else proc.stdout
                 print("\n".join(log.splitlines()[-40:]), file=sys.stderr)
-                sys.exit("pdflatex failed; see the log tail above.")
+                sys.exit("lualatex failed; see the log tail above. A missing package "
+                         "or font is the usual cause: see README.md.")
         out.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(tmp_dir / "cv.pdf", out)
 
