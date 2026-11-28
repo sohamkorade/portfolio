@@ -191,7 +191,10 @@
     },
     {
       "name": "Chess Engine (and GUI)",
-      "summary": "Chess engine in C++ with minimax, alpha-beta pruning, iterative deepening, and late-move reduction; integrated with the Lichess API and deployed as an online chess bot (@SohamChessBot)."
+      "summary": "Chess engine in C++ with minimax, alpha-beta pruning, iterative deepening, and late-move reduction; integrated with the Lichess API and deployed as an online chess bot (@SohamChessBot).",
+      "links": [
+        { "text": "@SohamChessBot", "url": "https://lichess.org/@/SohamChessBot" }
+      ]
     },
     {
       "name": "JEE Advanced Rank Cutoff Visualizer",
