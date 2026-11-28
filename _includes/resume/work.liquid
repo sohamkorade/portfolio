@@ -33,15 +33,38 @@
           </table>
         </div>
         <div class="col-xs-10 cl-sm-10 col-md-10 mt-2 mt-md-0">
+          {% comment %}
+            Entry-level "links" ({text, url}) apply to the name, position,
+            summary and highlights: the first occurrence of each text becomes
+            an anchor.
+          {% endcomment %}
+          {% assign position_html = content.position %}
+          {% assign name_html = content.name %}
+          {% assign summary_html = content.summary %}
+          {% for link in content.links %}
+            {% capture anchor %}<a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.text }}</a>{% endcapture %}
+            {% assign position_html = position_html | replace: link.text, anchor %}
+            {% assign name_html = name_html | replace: link.text, anchor %}
+            {% assign summary_html = summary_html | replace: link.text, anchor %}
+          {% endfor %}
           <h6 class="title font-weight-bold ml-1 ml-md-4">
-            <a href="{{ content.url }}">{{ content.position }}</a>
+            {% if position_html contains '<a ' %}
+              {{ position_html }}
+            {% else %}
+              <a href="{{ content.url }}">{{ position_html }}</a>
+            {% endif %}
           </h6>
-          <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem">{{ content.name }}</h6>
-          <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem; font-style: italic">{{ content.summary }}</h6>
+          <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem">{% if name_html contains '<a ' %}{{ name_html }}{% else %}<a href="{{ content.url }}">{{ name_html }}</a>{% endif %}</h6>
+          <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem; font-style: italic">{{ summary_html }}</h6>
           <ul class="items">
             {% for item in content.highlights %}
+              {% assign text = item %}
+              {% for link in content.links %}
+                {% capture anchor %}<a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.text }}</a>{% endcapture %}
+                {% assign text = text | replace: link.text, anchor %}
+              {% endfor %}
               <li>
-                <span class="item">{{ item }}</span>
+                <span class="item">{{ text }}</span>
               </li>
             {% endfor %}
           </ul>
