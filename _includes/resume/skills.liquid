@@ -30,4 +30,26 @@
       </table>
     </div>
   {% endfor %}
+  {% comment %} Spoken languages are listed with the skills. {% endcomment %}
+  {% if site.data.resume.languages.size > 0 %}
+    <div class="list-group col-md-6">
+      <table class="table-cv list-group-table">
+        <tbody>
+          <tr>
+            <td class="list-group-category-icon"></td>
+            <td class="list-group-category">Languages</td>
+          </tr>
+          {% for lang in site.data.resume.languages %}
+            <tr>
+              <td></td>
+              <td class="list-group-name">
+                <b>{{ lang.language }}</b>
+                {% if lang.fluency %}({{ lang.fluency }}){% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
 </div>
