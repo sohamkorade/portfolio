@@ -24,15 +24,21 @@
   "work": [
     {
       "name": "The Sound of AI Lab",
+      "category": "research",
       "position": "Research Scientist, Supervisor: Valerio Velardo",
       "url": "https://sound-of-ai-lab-open-science.github.io/",
       "startDate": "2026-09",
       "endDate": "",
       "location": "Remote",
       "summary": "Research on symbolic representations for microtonal music.",
-      "highlights": [
-        "Investigating effective symbolic representations and deep learning approaches for microtonal music understanding and generation, with an initial focus on Turkish Makam",
-        "Developed a lossless intermediate-representation (IR) based music conversion library for symbolic microtonal music supporting bidirectional conversion across MIDI, MusicXML, ABC, Humdrum, and SymbTr-txt formats."
+      "topics": [
+        {
+          "title": "Microtonal Music Understanding and Generation",
+          "highlights": [
+            "Investigating effective symbolic representations and deep learning approaches, with an initial focus on Turkish Makam",
+            "Developed a lossless intermediate-representation (IR) based music conversion library for symbolic microtonal music supporting bidirectional conversion across MIDI, MusicXML, ABC, Humdrum, and SymbTr-txt formats."
+          ]
+      }
       ],
       "links": [
         {"text": "Supervisor: Valerio Velardo", "url": "https://www.linkedin.com/in/valeriovelardo/" },
@@ -41,6 +47,7 @@
     },
     {
       "name": "nowon AG",
+      "category": "industry",
       "position": "Product Software Engineer",
       "url": "https://nowon.io/",
       "startDate": "2026-09",
@@ -55,16 +62,57 @@
     },
     {
       "name": "Brain, Cognition and Computation Lab, IIIT Hyderabad",
-      "position": "Undergraduate Student Researcher",
+      "category": "research",
+      "position": "Undergraduate Student Researcher, Advisor: Prof. Bapi Raju",
       "url": "https://www.iiit.ac.in/",
       "startDate": "2023-05",
-      "endDate": "",
-      "location": "Hyderabad, India (Hybrid)",
+      "location": "Hyderabad, India and Remote",
       "summary": "Research on cognition, grapholinguistics, and related computational methods under Prof. Bapi Raju.",
-      "highlights": ["Honors research topics: Semantic Networks, Chess and Cognition, Graphic Complexity in Writing Systems."]
+      "topics": [
+        {
+          "title": "Computational Neuroscience",
+          "highlights": [
+            "Investigated computational models of brain responses to natural visual scenes using the Natural Scenes Dataset (NSD).",
+            "Conducted an extensive literature review and comparative analysis of top-performing Algonauts 2023 Challenge submissions, examining memory-based architectures, transformers, and ensemble models."
+          ]
+        },
+        {
+          "title": "Semantic Network Analysis",
+          "highlights": [
+            "Collaborated on research investigating semantic memory and verbal fluency in patients with brain disorders in collaboration with Apollo Hospitals.",
+            "Developed web-based data collection tools and custom algorithms for constructing directed, weighted semantic networks from experimental responses.",
+            "Conducted extensive computational analysis using graph-theoretic measures and generated network visualizations for research analysis."
+          ]
+        },
+        {
+          "title": "Grapholinguistics and Cognitive Science",
+          "highlights": [
+            "Investigated the relationship between graphemic complexity and orthographic neighborhood size in Telugu writing systems.",
+            "Implemented image-processing algorithms using Python and OpenCV to quantify graphemic complexity.",
+            "Developed algorithms for orthographic neighbor generation.",
+            "Presented findings at Grapholinguistics in the 21st Century 2024."
+          ]
+        },
+        {
+          "title": "Chess and Cognition",
+          "highlights": [
+            "Investigated cognitive factors influencing chess puzzle difficulty for human players.",
+            "Developed machine learning models using PyTorch and handcrafted features derived from board positions, tactical complexity, branching factor, and solution depth to model puzzle difficulty using the Lichess dataset.",
+            "Co-authored an unpublished research manuscript, \"Chess as a Testbed for Cognitive Complexity.\""
+          ]
+        },
+        {
+          "title": "Research Collaboration and Internal Peer Review",
+          "highlights": [
+            "Collaborated with faculty and interdisciplinary research teams across cognitive science, linguistics, and computational modelling.",
+            "Reviewed research manuscripts and reports authored by fellow lab members, providing structured written feedback to the Principal Investigator (PI) on research methodology, technical implementation, analysis, and presentation."
+          ]
+        }
+      ]
     },
     {
       "name": "Walmart Global Tech",
+      "category": "industry",
       "position": "Software Engineer II",
       "url": "https://tech.walmart.com/content/walmart-global-tech/en_us.html",
       "startDate": "2025-07",
@@ -79,6 +127,7 @@
     },
     {
       "name": "Beatoven.ai",
+      "category": "industry",
       "position": "Technology Intern",
       "url": "https://www.beatoven.ai/",
       "startDate": "2025-05",
@@ -88,16 +137,8 @@
       "highlights": ["Led frontend development; optimized and shipped user-facing features using Next.js."]
     },
     {
-      "name": "IIIT Hyderabad",
-      "position": "Teaching Assistant",
-      "url": "https://www.iiit.ac.in/",
-      "startDate": "2024-07",
-      "endDate": "2025-05",
-      "summary": "HS1.210 Music Workshop and HS1.209 Music Language Creativity (2 semesters).",
-      "highlights": ["Designed assignments, assisted the professor, and guided students in workshop projects."]
-    },
-    {
       "name": "Disney+ Hotstar",
+      "category": "industry",
       "position": "Engineering Intern",
       "url": "https://www.disneyplus.com/en-in",
       "startDate": "2024-07",
@@ -111,6 +152,7 @@
     },
     {
       "name": "Walmart Global Tech",
+      "category": "industry",
       "position": "SDE Intern",
       "url": "https://tech.walmart.com/content/walmart-global-tech/en_us.html",
       "startDate": "2024-05",
@@ -136,7 +178,7 @@
       "highlights": [
         "Honors research: Semantic Networks, Grapholinguistics",
         "Research with Prof. Bapi Raju (cognition, grapholinguistics) and computational musicology with Prof. Saroja TK and Prof. Vinoo Alluri",
-        "Teaching Assistant for Music Workshop (2 semesters)"
+        "Teaching Assistant for HS1.210 Music Workshop and HS1.209 Music Language Creativity (2 semesters). Designed assignments, assisted the professor, and guided students in workshop projects."
       ],
       "links": [
         { "text": "Prof. Bapi Raju", "url": "https://www.iiit.ac.in/people/bapi-raju/" },

@@ -89,7 +89,10 @@ upstream TeX Live. See `/usr/share/doc/texlive-base/README.tlmgr-on-Debian.md`.
   in `CONTACT_NETWORKS` in `build_cv.py` are shown.
 - **Links:** links are not colored in the PDF. An entry can carry
   `links: [{text, url}]`; the first occurrence of each `text` in the entry
-  becomes a link. For work, that covers the position and each highlight
+  becomes a link. For work, grouped into Research Experience and Industry
+  Experience by `category` (`research` or `industry`; anything else counts as
+  industry), that covers the position, each highlight, and each
+  `topics` entry (`{title, highlights}`, shown as a bold title with bullets)
   (the PDF does not print `summary` for work entries, so text only there is
   not shown). Education links its highlights and projects link their summary.
 - **Publications:** `url` links the title, `venueUrl` links the venue, and

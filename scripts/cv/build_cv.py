@@ -139,6 +139,13 @@ ICONS = {
 CONTACT_NETWORKS = {"github", "personal website"}
 
 
+# (category value in resume.json "work", section heading), in display order.
+# Entries with any other category, or none, are listed under Industry Experience.
+WORK_GROUPS = [
+    ("research", "Research Experience"),
+    ("industry", "Industry Experience"),
+]
+
 # (category value in resume.json "awards", group heading), in display order.
 ACHIEVEMENT_GROUPS = [
     ("funding", "Funding and Grants"),
@@ -155,6 +162,20 @@ def short_url(url):
     if url.startswith("www."):
         url = url[4:]
     return url.rstrip("/")
+
+
+def group_work(entries):
+    """Split work entries into Research and Industry sections, newest start date first."""
+    groups = []
+    for key, title in WORK_GROUPS:
+        if key == "industry":
+            selected = [w for w in entries if w.get("category") != "research"]
+        else:
+            selected = [w for w in entries if w.get("category") == key]
+        selected.sort(key=lambda w: w.get("startDate", ""), reverse=True)
+        if selected:
+            groups.append({"title": title, "entries": selected})
+    return groups
 
 
 def group_achievements(awards):
@@ -250,7 +271,7 @@ def build_context(data):
         "summary": basics.get("summary", ""),
         "contacts": contacts,
         "education": education,
-        "work": work,
+        "work_groups": group_work(work),
         "publications": publications,
         "talks": talks,
         "achievement_groups": group_achievements(awards),

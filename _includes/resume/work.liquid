@@ -1,38 +1,49 @@
 <ul class="card-text font-weight-light list-group list-group-flush">
-  {% assign work = data[1] | sort: 'startDate' | reverse %}
+  {% if include.items %}
+    {% assign work = include.items | sort: 'startDate' | reverse %}
+  {% else %}
+    {% assign work = data[1] | sort: 'startDate' | reverse %}
+  {% endif %}
   {% for content in work %}
     <li class="list-group-item">
       <div class="row">
-        <div class="col-xs-2 cl-sm-2 col-md-2 text-center date-column">
-          {% if content.startDate %}
-            {% assign startDate = content.startDate | split: '-' | slice: 0, 2 | join: '.' %}
-            {% assign endDate = content.endDate | split: '-' | slice: 0, 2 | join: '.' | default: 'Present' %}
-            {% assign date = startDate | append: ' - ' %}
-            {% assign date = date | append: endDate %}
+        {% assign has_date = false %}
+        {% if content.startDate != blank %}
+          {% assign has_date = true %}
+          {% assign startDate = content.startDate | split: '-' | slice: 0, 2 | join: '.' %}
+          {% assign endDate = content.endDate | split: '-' | slice: 0, 2 | join: '.' | default: 'Present' %}
+          {% if endDate == startDate %}
+            {% assign date = startDate %}
           {% else %}
-            {% assign date = '' %}
+            {% assign date = startDate | append: ' - ' | append: endDate %}
           {% endif %}
-          <table class="table-cv">
-            <tbody>
-              <tr>
-                <td>
-                  <span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="min-width: 75px"> {{ date }} </span>
-                </td>
-              </tr>
-              {% if content.location %}
-                <tr>
-                  <td>
-                    <p class="location">
-                      <i class="fa-solid fa-location-dot iconlocation"></i>
-                      {{ content.location }}
-                    </p>
-                  </td>
-                </tr>
-              {% endif %}
-            </tbody>
-          </table>
-        </div>
-        <div class="col-xs-10 cl-sm-10 col-md-10 mt-2 mt-md-0">
+        {% endif %}
+        {% if has_date or content.location != blank %}
+          <div class="col-xs-2 cl-sm-2 col-md-2 text-center date-column">
+            <table class="table-cv">
+              <tbody>
+                {% if has_date %}
+                  <tr>
+                    <td>
+                      <span class="badge font-weight-bold danger-color-dark text-uppercase align-middle">{{ date }}</span>
+                    </td>
+                  </tr>
+                {% endif %}
+                {% if content.location != blank %}
+                  <tr>
+                    <td>
+                      <p class="location">
+                        <i class="fa-solid fa-location-dot iconlocation"></i>
+                        {{ content.location }}
+                      </p>
+                    </td>
+                  </tr>
+                {% endif %}
+              </tbody>
+            </table>
+          </div>
+        {% endif %}
+        <div class="{% if has_date or content.location != blank %}col-xs-10 cl-sm-10 col-md-10{% else %}col-12{% endif %} mt-2 mt-md-0">
           {% comment %}
             Entry-level "links" ({text, url}) apply to the name, position,
             summary and highlights: the first occurrence of each text becomes
@@ -47,27 +58,46 @@
             {% assign name_html = name_html | replace: link.text, anchor %}
             {% assign summary_html = summary_html | replace: link.text, anchor %}
           {% endfor %}
-          <h6 class="title font-weight-bold ml-1 ml-md-4">
-            {% if position_html contains '<a ' %}
-              {{ position_html }}
+          <h6 class="title font-weight-bold ml-1 ml-md-4">{{ position_html }}</h6>
+          <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem">
+            {% if name_html contains '<a ' %}
+              {{ name_html }}
+            {% elsif content.url != blank %}
+              <a href="{{ content.url }}" target="_blank" rel="noopener noreferrer">{{ name_html }}</a>
             {% else %}
-              <a href="{{ content.url }}">{{ position_html }}</a>
+              {{ name_html }}
             {% endif %}
           </h6>
-          <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem">{% if name_html contains '<a ' %}{{ name_html }}{% else %}<a href="{{ content.url }}">{{ name_html }}</a>{% endif %}</h6>
           <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem; font-style: italic">{{ summary_html }}</h6>
-          <ul class="items">
-            {% for item in content.highlights %}
-              {% assign text = item %}
-              {% for link in content.links %}
-                {% capture anchor %}<a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.text }}</a>{% endcapture %}
-                {% assign text = text | replace: link.text, anchor %}
+          {% if content.highlights.size > 0 %}
+            <ul class="items">
+              {% for item in content.highlights %}
+                {% assign text = item %}
+                {% for link in content.links %}
+                  {% capture anchor %}<a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.text }}</a>{% endcapture %}
+                  {% assign text = text | replace: link.text, anchor %}
+                {% endfor %}
+                <li>
+                  <span class="item">{{ text }}</span>
+                </li>
               {% endfor %}
-              <li>
-                <span class="item">{{ text }}</span>
-              </li>
-            {% endfor %}
-          </ul>
+            </ul>
+          {% endif %}
+          {% for topic in content.topics %}
+            <h6 class="ml-1 ml-md-4 mt-2" style="font-size: 0.95rem"><b>{{ topic.title }}:</b></h6>
+            <ul class="items">
+              {% for item in topic.highlights %}
+                {% assign text = item %}
+                {% for link in content.links %}
+                  {% capture anchor %}<a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.text }}</a>{% endcapture %}
+                  {% assign text = text | replace: link.text, anchor %}
+                {% endfor %}
+                <li>
+                  <span class="item">{{ text }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endfor %}
         </div>
       </div>
     </li>

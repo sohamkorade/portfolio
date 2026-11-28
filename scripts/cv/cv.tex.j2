@@ -63,6 +63,13 @@
     \setlength{\leftmargin}{2.5em}\setlength{\labelwidth}{1.5em}\setlength{\labelsep}{0.5em}}}{%
   \end{list}}
 
+% Bullets nested under a research-topic title, one step further in than cvsubitems.
+\newenvironment{cvtopicitems}{%
+  \begin{list}{$\circ$}{%
+    \setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}%
+    \setlength{\leftmargin}{3.6em}\setlength{\labelwidth}{1.5em}\setlength{\labelsep}{0.5em}}}{%
+  \end{list}}
+
 % Publication list.
 \newenvironment{cvpubs}{%
   \begin{list}{$\circ$}{%
@@ -77,6 +84,19 @@
   \item <<item|linkify(links)>>
 <% endfor %>
 \end{cvsubitems}
+<% endif %>
+<% endmacro %>
+
+<% macro topics(items, links=None) %>
+<% if items %>
+<% for topic in items %>
+\vspace{2pt}\par\noindent\hspace*{1.2em}\textbf{<<topic.title|tex>>:}\par\nopagebreak[4]
+\begin{cvtopicitems}
+<% for item in topic.highlights %>
+  \item <<item|linkify(links)>>
+<% endfor %>
+\end{cvtopicitems}
+<% endfor %>
 <% endif %>
 <% endmacro %>
 
@@ -112,14 +132,15 @@
 <% endfor %>
 <% endif %>
 
-<% if work %>
-\cvsection{Experience}
-<% for w in work %>
+<% for group in work_groups %>
+\cvsection{<<group.title|tex>>}
+<% for w in group.entries %>
 \cventry{<% if w.url %>\href{<<w.url|url>>}{<<w.name|tex>>}<% else %><<w.name|tex>><% endif %>}{<<w.dates|tex>>}{<<w.position|linkify(w.links)>>}{<<w.location|tex>>}
 <<bullets(w.highlights, w.links)>>
+<<topics(w.topics, w.links)>>
 \cvgap
 <% endfor %>
-<% endif %>
+<% endfor %>
 
 <% if publications %>
 \cvsection{Peer-reviewed Publications}
