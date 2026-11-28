@@ -13,3 +13,4 @@ vendor
 .idea
 scripts/script_morph/fonts.local.yaml
 __pycache__/
+scripts/cv/cv.pdf
