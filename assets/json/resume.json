@@ -25,12 +25,12 @@
     {
       "name": "The Sound of AI Lab",
       "category": "research",
-      "position": "Research Scientist, Supervisor: Valerio Velardo",
+      "position": "Research Scientist",
       "url": "https://sound-of-ai-lab-open-science.github.io/",
       "startDate": "2026-09",
       "endDate": "",
       "location": "Remote",
-      "summary": "Research on symbolic representations for microtonal music.",
+      "summary": "Supervisor: Valerio Velardo",
       "topics": [
         {
           "title": "Microtonal Music Understanding and Generation",
@@ -41,7 +41,7 @@
       }
       ],
       "links": [
-        {"text": "Supervisor: Valerio Velardo", "url": "https://www.linkedin.com/in/valeriovelardo/" },
+        {"text": "Valerio Velardo", "url": "https://www.linkedin.com/in/valeriovelardo/" },
         {"text": "music conversion library", "url": "https://sound-of-ai-lab-open-science.github.io/microtonal-score-converter/"}        
       ]
     },
@@ -63,11 +63,11 @@
     {
       "name": "Brain, Cognition and Computation Lab, IIIT Hyderabad",
       "category": "research",
-      "position": "Undergraduate Student Researcher, Advisor: Prof. Bapi Raju",
+      "position": "Undergraduate Student Researcher",
       "url": "https://www.iiit.ac.in/",
       "startDate": "2023-05",
       "location": "Hyderabad, India and Remote",
-      "summary": "Research on cognition, grapholinguistics, and related computational methods under Prof. Bapi Raju.",
+      "summary": "Advisor: Prof. Bapi Raju",
       "topics": [
         {
           "title": "Computational Neuroscience",
@@ -108,6 +108,9 @@
             "Reviewed research manuscripts and reports authored by fellow lab members, providing structured written feedback to the Principal Investigator (PI) on research methodology, technical implementation, analysis, and presentation."
           ]
         }
+      ],
+      "links": [
+        { "text": "Prof. Bapi Raju", "url": "https://www.iiit.ac.in/people/bapi-raju/" }
       ]
     },
     {
