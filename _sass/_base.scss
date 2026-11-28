@@ -532,8 +532,27 @@ footer.sticky-bottom {
 }
 
 .date-column {
-  width: 75px;
+  padding-left: 0.15rem;
+  padding-right: 0.15rem;
   transform: translateX(-15px) translateY(-5px);
+
+  table.table-cv {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  td,
+  .badge,
+  p.location {
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .badge {
+    min-width: 0;
+    max-width: 100%;
+    line-height: 1.25;
+  }
 }
 
 // Repositories

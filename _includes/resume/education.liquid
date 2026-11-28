@@ -3,24 +3,28 @@
   {% for content in education %}
     <li class="list-group-item">
       <div class="row">
-        <div class="col-xs-2 cl-sm-2 col-md-2 text-center date-column">
-          {% if content.startDate and content.startDate != '' %}
-            {% assign startDate = content.startDate | split: '-' | slice: 0, 2 | join: '.' %}
-            {% assign endDate = content.endDate | split: '-' | slice: 0, 2 | join: '.' | default: 'Present' %}
-            {% assign date = startDate | append: ' - ' %}
-            {% assign date = date | append: endDate %}
+        {% assign has_date = false %}
+        {% if content.startDate != blank %}
+          {% assign has_date = true %}
+          {% assign startDate = content.startDate | split: '-' | slice: 0, 2 | join: '.' %}
+          {% assign endDate = content.endDate | split: '-' | slice: 0, 2 | join: '.' | default: 'Present' %}
+          {% if endDate == startDate %}
+            {% assign date = startDate %}
           {% else %}
-            {% assign date = null %}
+            {% assign date = startDate | append: ' - ' | append: endDate %}
           {% endif %}
+        {% endif %}
+        {% if has_date or content.location != blank %}
+        <div class="col-xs-2 cl-sm-2 col-md-2 text-center date-column">
           <table class="table-cv">
             <tbody>
+              {% if has_date %}
               <tr>
                 <td>
-                  {% if date %}
-                    <span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="min-width: 75px"> {{ date }} </span>
-                  {% endif %}
+                  <span class="badge font-weight-bold danger-color-dark text-uppercase align-middle">{{ date }}</span>
                 </td>
               </tr>
+              {% endif %}
               {% if content.location %}
                 <tr>
                   <td>
@@ -34,7 +38,8 @@
             </tbody>
           </table>
         </div>
-        <div class="col-xs-10 cl-sm-10 col-md-10 mt-2 mt-md-0">
+        {% endif %}
+        <div class="{% if has_date or content.location != blank %}col-xs-10 cl-sm-10 col-md-10{% else %}col-12{% endif %} mt-2 mt-md-0">
           <h6 class="title font-weight-bold ml-1 ml-md-4">
             <a href="{{ content.url }}">{{ content.studyType }}</a>
           </h6>
