@@ -22,11 +22,10 @@
 
 % Accent-coloured FontAwesome glyph in a fixed-width box (argument: hex code point).
 \newcommand{\cvicon}[1]{\makebox[1.3em][c]{\color{accent}\FA\symbol{"#1}}}
-
 \newcommand{\cvsection}[1]{%
-  \vspace{6pt}\par
+  \vspace{10pt}\par
   {\color{accent}\large\scshape #1}\par\nopagebreak[4]
-  \vspace{-1pt}\nopagebreak[4]\rule{\linewidth}{0.4pt}\par\nopagebreak[4]
+  \vspace{-7pt}\nopagebreak[4]\rule{\linewidth}{0.4pt}\par\nopagebreak[4]
   \vspace{4pt}\nopagebreak[4]}
 
 \newcommand{\cvsubsection}[1]{%
@@ -106,7 +105,7 @@
 \cvsection{Education}
 <% for e in education %>
 \cventry{<<e.institution|tex>>}{<<e.dates|tex>>}{<<e.studyType|tex>><% if e.area %>, <<e.area|tex>><% endif %>}{<<e.location|tex>>}
-<% if e.score %>Score: <<e.score|tex>>\\
+<% if e.score %>Score: <<e.score|tex>>
 <% endif %>
 <<bullets(e.highlights, e.links)>>
 \cvgap
