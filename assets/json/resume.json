@@ -217,12 +217,14 @@
     {
       "name": "Mathematical Analysis and Generation of Swara Patterns for Music Practice",
       "publisher": "IPAC 2025, Colombo, Sri Lanka",
+      "authors": ["Soham Korade"],
       "releaseDate": "2025-03",
       "url": "https://vpa.ac.lk/wp-content/uploads/2025/03/Session-Plan-Final-done-on-14th-March-2025_Formatted_Final-Version_3.pdf"
     },
     {
       "name": "Induced Mood Shift and Cognitive Adaptation During Free Play in a Changing Tonic Context",
       "publisher": "ICASSP 2026, Barcelona",
+      "authors": ["Soham Korade", "Suswara Pochampally", "Saroja TK"],
       "releaseDate": "2026-05",
       "url": "https://ieeexplore.ieee.org/document/11464162",
       "summary": "Interactive experiment on how shifting tonic context affects free musical play, mood, and creative control with a touch-based pitch slider."
@@ -230,6 +232,7 @@
     {
       "name": "A Notation Dataset for Indian Raga Music",
       "publisher": "WIMAGA, ICASSP 2025",
+      "authors": ["Soham Korade", "Suswara Pochampally"],
       "releaseDate": "2025-04",
       "url": "https://doi.org/10.1109/ICASSPW65056.2025.11011153",
       "summary": "Built a dataset of 1,200+ Indian classical music compositions spanning 341 ragas (InRaMu; full corpus: 2,295 compositions in 337 ragas)."
@@ -237,12 +240,14 @@
     {
       "name": "Raga Space Visualization: Analyzing Melodic Structures in Carnatic and Hindustani Music",
       "publisher": "NLP4MusA, ISMIR 2024",
+      "authors": ["Soham Korade", "Suswara Pochampally", "Saroja TK"],
       "releaseDate": "2024-11",
       "url": "https://aclanthology.org/2024.nlp4musa-1.10/",
       "summary": "Metadata extraction and normalization for symbolic music corpora; TF-IDF, Markov models, UMAP, and t-SNE for retrieval, clustering, and similarity analysis."
     },
     {
       "name": "Graphic Complexity and Orthographic Neighbors: Observations based on Telugu Writing System",
+      "authors": ["Vasanta Duggirala", "Raju Surampudi Bapi", "Soham G. Korade"],
       "publisher": "Grapholinguistics in the 21st century—From graphemes to knowledge",
       "releaseDate": "2024-10",
       "url": "https://doi.org/10.36824/2024-graf-dugg",
