@@ -94,7 +94,7 @@
         {
           "title": "Chess and Cognition",
           "highlights": [
-            "Modelled chess puzzle difficulty for human players with PyTorch models over board-position features (tactical complexity, branching factor, solution depth) on the Lichess dataset; co-authored an unpublished manuscript, \"Chess as a Testbed for Cognitive Complexity.\""
+            "Modeled chess puzzle difficulty for human players with PyTorch models over board-position features (tactical complexity, branching factor, solution depth) on the Lichess dataset; co-authored an unpublished manuscript, \"Chess as a Testbed for Cognitive Complexity.\""
           ]
         }
       ],
@@ -239,7 +239,7 @@
     {
       "name": "Shruti",
       "category": "music",
-      "summary": "Developed an interactive playground for pitch detection and monitoring from audio files and microphone input, with live note transcription and raga identification. Supports configurable raga detection methods, note bucketing and analysis chunk sizes; multiple solmization systems and temperaments; and pitch-matching feedback for vocal practice. Includes selectable waveform synthesis and real-time visualisation of scale and raga note structures overlaid on the pitch graph.",
+      "summary": "Developed an interactive playground for pitch detection and monitoring from audio files and mic input, with live note transcription and pitch-matching feedback for vocal practice. Supports configurable raga detection methods, note bucketing and chunk sizes; music theory features like multiple solmization systems and temperaments, real-time visualization of scale and raga note structures overlaid on the pitch graph.",
       "url": "https://github.com/sohamkorade/shruti",
       "links": [
         { "text": "interactive playground", "url": "https://sohamapps.rf.gd/shruti/" }
@@ -254,22 +254,22 @@
     {
       "name": "RagaSpace",
       "category": "music",
-      "summary": "Developed computational representations of 341 Hindustani and Carnatic ragas using symbolic swara sequences, TF-IDF n-gram features and transition-probability Markov models. Applied t-SNE and UMAP to explore melodic structures, clustering and cross-tradition raga similarity in an interactive visualisation.",
+      "summary": "Developed computational representations of 341 Hindustani and Carnatic ragas using symbolic swara sequences, TF-IDF n-gram features and transition-probability Markov models. Applied t-SNE and UMAP to explore melodic structures, clustering and cross-tradition raga similarity in an interactive visualization.",
       "url": "https://github.com/sohamkorade/ragaspace_interactive",
       "links": [
-        { "text": "interactive visualisation", "url": "https://sohamapps.rf.gd/shruti/interactive_graph/" }
+        { "text": "interactive visualization", "url": "https://sohamapps.rf.gd/shruti/interactive_graph/" }
       ]
     },
     {
       "name": "Indian Raga Notation Dataset",
       "category": "music",
-      "summary": "Compiled and standardised a dataset of 2295 Hindustani and Carnatic compositions spanning 337 ragas, providing a structured symbolic music resource for computational analysis of Indian classical music.",
+      "summary": "Compiled and standardized a dataset of 2295 Hindustani and Carnatic compositions spanning 337 ragas, for symbolic analysis of Indian classical music.",
       "url": "https://github.com/sohamkorade/indian-raga-dataset"
     },
     {
       "name": "Swar Composer",
       "category": "music",
-      "summary": "Developed composition software for Hindustani classical music, featuring MIDI input and playback, Swarlipi parsing, and tabla synchronisation."
+      "summary": "Developed composition software for Hindustani classical music, featuring MIDI input and playback, Swarlipi parsing, and synchronized tabla playback."
     },
     {
       "name": "Raag Identifier",
@@ -284,14 +284,14 @@
       "url": "https://github.com/sohamkorade/DIP-Project-Barcode-Detection"
     },
     {
-      "name": "Loss Landscape Visualisation",
+      "name": "Loss Landscape Visualization",
       "category": "machine-learning",
-      "summary": "Investigated neural network loss landscapes in VGG and ResNet architectures to study the effects of model architecture and training on optimisation and generalisation."
+      "summary": "Investigated neural network loss landscapes in VGG and ResNet architectures to study the effects of model architecture and training on optimization and generalization."
     },
     {
       "name": "JEE Advanced Rank Cutoff Visualizer",
       "category": "machine-learning",
-      "summary": "Built an interactive tool to explore, filter, and analyse institute-wise admission cutoff trends (2016–2023). Scraped data using Bash, processed it with Pandas, and visualized results using D3.js."
+      "summary": "Built an interactive tool to explore, filter, and analyze institute-wise admission cutoff trends (2016–2023). Scraped data using Bash, processed it with Pandas, and visualized results using D3.js."
     },
     {
       "name": "Racket Compiler",
@@ -389,7 +389,7 @@
     },
     {
       "title": "Graphic Complexity and Orthographic Neighbors: Observations based on Telugu Writing System",
-      "event": "Data Modelling, IIIT Hyderabad",
+      "event": "Data Modeling, IIIT Hyderabad",
       "date": "2026-02-20"
     },
     {
