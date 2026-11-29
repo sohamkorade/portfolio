@@ -5,7 +5,9 @@
       <div class="row">
         {% if content.releaseDate != blank %}
           <div class="col-xs-2 cl-sm-2 col-md-2 text-center date-column">
-            <span class="badge font-weight-bold danger-color-dark text-uppercase align-middle">{{ content.releaseDate | split: '-' | join: '.' }}</span>
+            <span class="badge font-weight-bold danger-color-dark text-uppercase align-middle">
+              {{- content.releaseDate | split: '-' | join: '.' -}}
+            </span>
           </div>
         {% endif %}
         <div class="{% if content.releaseDate != blank %}col-xs-10 cl-sm-10 col-md-10{% else %}col-12{% endif %} mt-2 mt-md-0">

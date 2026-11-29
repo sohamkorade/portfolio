@@ -75,14 +75,14 @@ upstream TeX Live. See `/usr/share/doc/texlive-base/README.tlmgr-on-Debian.md`.
 
 ## Troubleshooting
 
-| Message | Fix |
-| --- | --- |
-| `lualatex not found on PATH` | Install TeX Live with LuaLaTeX (`texlive-luatex` on Debian/Ubuntu). |
-| `File 'fontspec.sty' not found` | Install `fontspec` (`texlive-latex-recommended`). |
-| `luaotfload ... not found` | Install `luaotfload` (`texlive-luatex`). |
-| `I can't find file 'bchr8t'` or `Font T1/bch/... not loadable` | Install Charter (`texlive-fonts-recommended`). |
-| `The font "FontAwesome" cannot be found` | Install Font Awesome 4.7, then check `fc-list \| grep -i awesome`. |
-| `Missing Python dependency: jinja2` | `pip install -r scripts/cv/requirements.txt`. |
+| Message                                                        | Fix                                                                 |
+| -------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `lualatex not found on PATH`                                   | Install TeX Live with LuaLaTeX (`texlive-luatex` on Debian/Ubuntu). |
+| `File 'fontspec.sty' not found`                                | Install `fontspec` (`texlive-latex-recommended`).                   |
+| `luaotfload ... not found`                                     | Install `luaotfload` (`texlive-luatex`).                            |
+| `I can't find file 'bchr8t'` or `Font T1/bch/... not loadable` | Install Charter (`texlive-fonts-recommended`).                      |
+| `The font "FontAwesome" cannot be found`                       | Install Font Awesome 4.7, then check `fc-list \| grep -i awesome`.  |
+| `Missing Python dependency: jinja2`                            | `pip install -r scripts/cv/requirements.txt`.                       |
 
 ## What the JSON drives
 

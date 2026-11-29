@@ -37,11 +37,11 @@
             "Evaluating pretrained music foundation models (Moonbeam, EMT, ARIA) for Turkish-Ottoman Makam recognition against established non-neural baselines, with layer-wise representation analysis and investigation of low-resource adaptation strategies.",
             "Developed a lossless intermediate-representation (IR) based music conversion library for symbolic microtonal music supporting bidirectional conversion across MIDI, MusicXML, ABC, Humdrum, and SymbTr-txt formats."
           ]
-      }
+        }
       ],
       "links": [
-        {"text": "Valerio Velardo", "url": "https://www.linkedin.com/in/valeriovelardo/" },
-        {"text": "music conversion library", "url": "https://sound-of-ai-lab-open-science.github.io/microtonal-score-converter/"}        
+        { "text": "Valerio Velardo", "url": "https://www.linkedin.com/in/valeriovelardo/" },
+        { "text": "music conversion library", "url": "https://sound-of-ai-lab-open-science.github.io/microtonal-score-converter/" }
       ]
     },
     {
@@ -97,9 +97,7 @@
           ]
         }
       ],
-      "links": [
-        { "text": "Prof. Bapi Raju", "url": "https://www.iiit.ac.in/people/bapi-raju/" }
-      ]
+      "links": [{ "text": "Prof. Bapi Raju", "url": "https://www.iiit.ac.in/people/bapi-raju/" }]
     },
     {
       "name": "Walmart Global Tech",
@@ -240,9 +238,7 @@
       "category": "music",
       "summary": "Developed an interactive playground for pitch detection and monitoring from audio files and mic input, with live note transcription and pitch-matching feedback for vocal practice. Supports configurable raga detection methods, note bucketing and chunk sizes; music theory features like multiple solmization systems and temperaments, real-time visualization of scale and raga note structures overlaid on the pitch graph.",
       "url": "https://github.com/sohamkorade/shruti",
-      "links": [
-        { "text": "interactive playground", "url": "https://sohamapps.rf.gd/shruti/" }
-      ]
+      "links": [{ "text": "interactive playground", "url": "https://sohamapps.rf.gd/shruti/" }]
     },
     {
       "name": "Gamaka",
@@ -255,9 +251,7 @@
       "category": "music",
       "summary": "Developed computational representations of 341 Hindustani and Carnatic ragas using symbolic swara sequences, TF-IDF n-gram features and transition-probability Markov models. Applied t-SNE and UMAP to explore melodic structures, clustering and cross-tradition raga similarity in an interactive visualization.",
       "url": "https://github.com/sohamkorade/ragaspace_interactive",
-      "links": [
-        { "text": "interactive visualization", "url": "https://sohamapps.rf.gd/shruti/interactive_graph/" }
-      ]
+      "links": [{ "text": "interactive visualization", "url": "https://sohamapps.rf.gd/shruti/interactive_graph/" }]
     },
     {
       "name": "Indian Raga Notation Dataset",
@@ -321,9 +315,7 @@
       "category": "systems",
       "summary": "Developed a C++ chess engine with minimax, alpha-beta pruning, iterative deepening, and late-move reductions. Integrated it with the Lichess API and deployed it as an online chess bot (@SohamChessBot).",
       "url": "https://github.com/sohamkorade/chess_engine",
-      "links": [
-        { "text": "@SohamChessBot", "url": "https://lichess.org/@/SohamChessBot" }
-      ]
+      "links": [{ "text": "@SohamChessBot", "url": "https://lichess.org/@/SohamChessBot" }]
     }
   ],
   "publications": [
@@ -475,7 +467,7 @@
     {
       "organization": "IIIT Hyderabad Language Club",
       "position": "Member",
-      "url": "https://clubs.iiit.ac.in/clubs/thelanguageclub",      
+      "url": "https://clubs.iiit.ac.in/clubs/thelanguageclub",
       "startDate": "2022",
       "endDate": "2025",
       "summary": "Planned and executed campus activities for language learning."
@@ -499,7 +491,14 @@
   "interests": [
     {
       "name": "Music & Technology",
-      "keywords": ["Music Information Retrieval", "Music representation learning", "Computational musicology", "Microtonality", "Indian classical music", "Audio-AI"]
+      "keywords": [
+        "Music Information Retrieval",
+        "Music representation learning",
+        "Computational musicology",
+        "Microtonality",
+        "Indian classical music",
+        "Audio-AI"
+      ]
     },
     {
       "name": "Chess",

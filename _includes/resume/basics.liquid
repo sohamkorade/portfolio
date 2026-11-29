@@ -1,12 +1,12 @@
 <table class="table table-cv table-sm table-borderless table-responsive table-cv-map">
   {% for content in data[1] %}
-    {% if content[1] == "" or content[0] == "image" or content[0] == "profiles" %}
+    {% if content[1] == '' or content[0] == 'image' or content[0] == 'profiles' %}
       {% continue %}
     {% endif %}
-    {% if content[0] == "location" %}
+    {% if content[0] == 'location' %}
       {% assign place = content[1].address %}
       {% if place == blank %}
-        {% assign place = content[1].city | append: ", " | append: content[1].region %}
+        {% assign place = content[1].city | append: ', ' | append: content[1].region %}
       {% endif %}
       {% if place == blank %}
         {% continue %}
@@ -36,7 +36,7 @@
     </tr>
   {% endfor %}
   {% for profile in data[1].profiles %}
-    {% if profile.network == "GitHub" and profile.url != blank %}
+    {% if profile.network == 'GitHub' and profile.url != blank %}
       <tr>
         <td class="p-1 pr-2 font-weight-bold"><b>GitHub</b></td>
         <td class="p-1 pl-2 font-weight-light text">

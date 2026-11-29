@@ -84,7 +84,9 @@
             </ul>
           {% endif %}
           {% for topic in content.topics %}
-            <h6 class="ml-1 ml-md-4 mt-2" style="font-size: 0.95rem"><b>{{ topic.title }}:</b></h6>
+            <h6 class="ml-1 ml-md-4 mt-2" style="font-size: 0.95rem">
+              <b>{{ topic.title }}:</b>
+            </h6>
             <ul class="items">
               {% for item in topic.highlights %}
                 {% assign text = item %}
