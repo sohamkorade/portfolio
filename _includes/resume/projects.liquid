@@ -1,5 +1,10 @@
 <ul class="card-text font-weight-light list-group list-group-flush">
-  {% for content in data[1] %}
+  {% if include.items %}
+    {% assign projects = include.items %}
+  {% else %}
+    {% assign projects = data[1] %}
+  {% endif %}
+  {% for content in projects %}
     <li class="list-group-item">
       <div class="row">
         {% if content.startDate != blank %}

@@ -172,13 +172,16 @@
 <% endfor %>
 <% endif %>
 
-<% if projects %>
+<% if project_groups %>
 \cvsection{Projects}
+<% for group in project_groups %>
+\cvsubsection{<<group.title|tex>>}
 \begin{cvitems}
-<% for p in projects %>
+<% for p in group.entries %>
   \item \textbf{<<p.name|tex>>}. <<p.summary|linkify(p.links)>>
 <% endfor %>
 \end{cvitems}
+<% endfor %>
 <% endif %>
 
 <% if volunteer %>

@@ -146,6 +146,13 @@ WORK_GROUPS = [
     ("industry", "Industry Experience"),
 ]
 
+# (category value in resume.json "projects", subsection heading), in display order.
+PROJECT_GROUPS = [
+    ("music", "Music, Audio & Music Information Retrieval"),
+    ("machine-learning", "Machine Learning & Data Visualisation"),
+    ("systems", "Systems, Algorithms & Software Engineering"),
+]
+
 # (category value in resume.json "awards", group heading), in display order.
 ACHIEVEMENT_GROUPS = [
     ("funding", "Funding and Grants"),
@@ -175,6 +182,21 @@ def group_work(entries):
         selected.sort(key=lambda w: w.get("startDate", ""), reverse=True)
         if selected:
             groups.append({"title": title, "entries": selected})
+    return groups
+
+
+def group_projects(projects):
+    """Group projects by their 'category', keeping the order in resume.json."""
+    known = {key for key, _ in PROJECT_GROUPS}
+    unknown = {p.get("category") for p in projects} - known
+    if unknown:
+        sys.exit(f"Unknown project category {sorted(map(str, unknown))} in resume.json; "
+                 f"expected one of {sorted(known)}.")
+    groups = []
+    for key, title in PROJECT_GROUPS:
+        entries = [p for p in projects if p.get("category") == key]
+        if entries:
+            groups.append({"title": title, "entries": entries})
     return groups
 
 
@@ -275,7 +297,7 @@ def build_context(data):
         "publications": publications,
         "talks": talks,
         "achievement_groups": group_achievements(awards),
-        "projects": data.get("projects", []),
+        "project_groups": group_projects(data.get("projects", [])),
         "volunteer": volunteer,
         "skills": skills,
         "interests": data.get("interests", []),

@@ -237,47 +237,100 @@
   ],
   "projects": [
     {
-      "name": "Racket Compiler",
-      "summary": "Compiler for a Racket-inspired language with semantic analysis, static type checking, vector support, and LLVM-based code generation in C++."
+      "name": "Perceptual Mapping of Raga Space",
+      "category": "music",
+      "summary": "Designed and conducted an exploratory listening experiment with 14 participants to investigate the relationship between computational and human-perceived raga similarity. Compared perceptual similarity judgments with TF-IDF/t-SNE representations using multidimensional scaling and correlation analysis (Spearman ρ = 0.51).",
+      "url": "https://github.com/sohamkorade/perceptual_ragaspace"
     },
     {
-      "name": "Enhancing xv6",
-      "summary": "Extended xv6 with FCFS, Round Robin, PBS, and MLFQ schedulers; implemented strace, sigalarm, and sigreturn; analyzed scheduling tradeoffs and kernel behavior."
-    },
-    {
-      "name": "Bash-like shell",
-      "summary": "Unix-like shell in C using POSIX system calls: process management, piping, I/O redirection, background execution, and signal handling."
-    },
-    {
-      "name": "Library Sort",
-      "summary": "Implemented and benchmarked Library Sort in C++ against std::sort, insertion sort, and quicksort on datasets exceeding 10⁶ elements."
-    },
-    {
-      "name": "Barcode Decoding",
-      "summary": "CNN to detect and preprocess skewed barcodes in images, then decode them."
-    },
-    {
-      "name": "Chess Engine (and GUI)",
-      "summary": "Chess engine in C++ with minimax, alpha-beta pruning, iterative deepening, and late-move reduction; integrated with the Lichess API and deployed as an online chess bot (@SohamChessBot).",
+      "name": "Shruti",
+      "category": "music",
+      "summary": "Developed an interactive platform for pitch detection and monitoring from audio files and microphone input, with live note transcription and raga identification. Supports configurable raga detection methods, note bucketing and analysis chunk sizes; multiple solmization systems and temperaments; and pitch-matching feedback for vocal practice. Includes waveform-based pitch synthesis and real-time visualisation of scale and raga note structures.",
+      "url": "https://github.com/sohamkorade/shruti",
       "links": [
-        { "text": "@SohamChessBot", "url": "https://lichess.org/@/SohamChessBot" }
+        { "text": "interactive platform", "url": "https://sohamapps.rf.gd/shruti/" }
       ]
     },
     {
-      "name": "JEE Advanced Rank Cutoff Visualizer",
-      "summary": "Explore/filter/analyze institute-wise cutoff trends (2016–2023). Scraped with bash (curl, wget); cleaned with pandas; visualized with d3.js."
+      "name": "Gamaka",
+      "category": "music",
+      "summary": "Developed a touch-based pitch-control interface inspired by GeoShred, enabling expressive free-play within selected scales and configurable tonic settings. Records continuous pitch trajectories and exports them as CSV for further analysis.",
+      "url": "https://github.com/sohamkorade/gamaka"
+    },
+    {
+      "name": "RagaSpace",
+      "category": "music",
+      "summary": "Developed computational representations of 341 Hindustani and Carnatic ragas using symbolic swara sequences, TF-IDF n-gram features and transition-probability Markov models. Applied t-SNE and UMAP to explore melodic structures, clustering and cross-tradition raga similarity in an interactive visualisation.",
+      "url": "https://github.com/sohamkorade/ragaspace_interactive",
+      "links": [
+        { "text": "interactive visualisation", "url": "https://sohamapps.rf.gd/shruti/interactive_graph/" }
+      ]
+    },
+    {
+      "name": "Indian Raga Notation Dataset",
+      "category": "music",
+      "summary": "Compiled and standardised a dataset of 2295 Hindustani and Carnatic compositions spanning 337 ragas, providing a structured symbolic music resource for computational analysis of Indian classical music.",
+      "url": "https://github.com/sohamkorade/indian-raga-dataset"
     },
     {
       "name": "Swar Composer",
-      "summary": "Composition software for Hindustani classical music with MIDI playback/input, Swarlipi parsing, and tabla sync."
+      "category": "music",
+      "summary": "Developed composition software for Hindustani classical music, featuring MIDI input and playback, Swarlipi parsing, and tabla synchronisation."
     },
     {
       "name": "Raag Identifier",
-      "summary": "Raga database and detection using N-grams, with FFT-based mic input analysis."
+      "category": "music",
+      "summary": "Built a prototype Android app for raga identification using n-gram-based sequence analysis and FFT-based audio analysis of microphone input.",
+      "url": "https://drive.google.com/file/d/1v93dJv67_9ARkbIWSQI8XAyt9PSDKTk5/view?usp=share_link"
     },
     {
-      "name": "Loss Landscape Visualization",
-      "summary": "Explored neural network loss landscapes and the impact of architecture and training on generalization in VGG and ResNet."
+      "name": "Barcode Decoding",
+      "category": "machine-learning",
+      "summary": "Developed a CNN-based system to detect and preprocess skewed barcodes in images before decoding.",
+      "url": "https://github.com/sohamkorade/DIP-Project-Barcode-Detection"
+    },
+    {
+      "name": "Loss Landscape Visualisation",
+      "category": "machine-learning",
+      "summary": "Investigated neural network loss landscapes in VGG and ResNet architectures to study the effects of model architecture and training on optimisation and generalisation."
+    },
+    {
+      "name": "JEE Advanced Rank Cutoff Visualiser",
+      "category": "machine-learning",
+      "summary": "Built an interactive tool to explore, filter, and analyse institute-wise admission cutoff trends (2016–2023). Scraped data using Bash, processed it with Pandas, and visualised results using D3.js."
+    },
+    {
+      "name": "Racket Compiler",
+      "category": "systems",
+      "summary": "Implemented a compiler for a Racket-inspired language in C++, featuring semantic analysis, static type checking, vector support, and LLVM-based code generation.",
+      "url": "https://github.com/sohamkorade/llvm-racket-compiler"
+    },
+    {
+      "name": "Enhancing xv6",
+      "category": "systems",
+      "summary": "Extended the xv6 operating system with FCFS, Round Robin, Priority-Based Scheduling (PBS), and Multilevel Feedback Queue (MLFQ) schedulers. Implemented system-call tracing (strace), sigalarm, and sigreturn.",
+      "url": "https://github.com/aabidraina6/xv6-riscv-riscv"
+    },
+    {
+      "name": "Bash-like Shell",
+      "category": "systems",
+      "summary": "Implemented a Unix-like shell in C using POSIX system calls, supporting process management, piping, I/O redirection, background execution, and signal handling.",
+      "url": "https://github.com/sohamkorade/Shell-Interpreter"
+    },
+    {
+      "name": "Library Sort",
+      "category": "systems",
+      "summary": "Implemented and benchmarked Library Sort in C++ against std::sort, insertion sort, and quicksort on datasets exceeding one million elements.",
+      "url": "https://github.com/sohamkorade/Library-Sort-Project"
+    },
+    {
+      "name": "Chess Engine",
+      "category": "systems",
+      "summary": "Developed a C++ chess engine with minimax, alpha-beta pruning, iterative deepening, and late-move reductions. Integrated it with the Lichess API and deployed it as an online chess bot (@SohamChessBot).",
+      "url": "https://github.com/sohamkorade/chess_engine",
+      "links": [
+        { "text": "@SohamChessBot", "url": "https://lichess.org/@/SohamChessBot" }
+      ]
     }
   ],
   "publications": [

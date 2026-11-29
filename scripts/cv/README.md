@@ -96,6 +96,8 @@ upstream TeX Live. See `/usr/share/doc/texlive-base/README.tlmgr-on-Debian.md`.
   Research entries also print `summary` after the position (for example the
   supervisor); industry entries do not print it, so text only there is not shown.
   Locations are printed in italics on the right of each entry's subtitle line. Education links its highlights and projects link their summary.
+- **Projects:** grouped into subsections by `category` (`music`, `machine-learning`,
+  or `systems`, see `PROJECT_GROUPS` in `build_cv.py`). An unknown category stops the build.
 - **Publications:** `url` links the title, `venueUrl` links the venue, and
   `authors` is optional. Names matching `SELF_NAMES` in `build_cv.py` are underlined.
 - **Achievements:** `awards` entries are grouped by `category`: `funding`
