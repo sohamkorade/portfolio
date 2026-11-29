@@ -89,7 +89,8 @@ upstream TeX Live. See `/usr/share/doc/texlive-base/README.tlmgr-on-Debian.md`.
 - **Header:** `basics` (name, label, email, location; `location.address` is shown
   if set, otherwise `city, region`). Only the profiles listed
   in `CONTACT_NETWORKS` in `build_cv.py` are shown.
-- **Links:** links are not colored in the PDF. An entry can carry
+- **Links:** links are not colored in the PDF; each one gets a small grey
+  external-link mark after its text (header contacts do not). An entry can carry
   `links: [{text, url}]`; the first occurrence of each `text` in the entry
   becomes a link. For work, grouped into Research Experience and Industry
   Experience by `category` (`research` or `industry`; anything else counts as

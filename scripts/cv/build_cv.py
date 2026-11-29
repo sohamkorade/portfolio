@@ -110,7 +110,7 @@ def authors_tex(authors):
 
 
 def linkify_tex(text, links=None):
-    """Escape text for LaTeX, turning each link's text into an \\href."""
+    """Escape text for LaTeX, turning each link's text into a \\cvlink."""
     text = text or ""
     spans = []
     for link in links or []:
@@ -123,7 +123,7 @@ def linkify_tex(text, links=None):
         if start < pos:
             continue
         out.append(tex_escape(text[pos:start]))
-        out.append(rf"\href{{{url_escape(link['url'])}}}{{{tex_escape(text[start:end])}}}")
+        out.append(rf"\cvlink{{{url_escape(link['url'])}}}{{{tex_escape(text[start:end])}}}")
         pos = end
     out.append(tex_escape(text[pos:]))
     return "".join(out)
