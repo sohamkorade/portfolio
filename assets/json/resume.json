@@ -126,7 +126,10 @@
       "endDate": "2025-07",
       "location": "Bengaluru, India (Remote)",
       "summary": "Internship at an AI music generation startup.",
-      "highlights": ["Led frontend development; optimized and shipped user-facing features using Next.js."]
+      "highlights": [
+        "Owned end-to-end frontend development of an AI-powered music creation and editing platform.",
+        "Improved the audio editing experience by making music playback and editing interactions more intuitive and accessible within the browser."
+      ]
     },
     {
       "name": "Disney+ Hotstar",
