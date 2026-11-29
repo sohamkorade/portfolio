@@ -111,3 +111,5 @@ upstream TeX Live. See `/usr/share/doc/texlive-base/README.tlmgr-on-Debian.md`.
 - **Skills:** `skills`, followed by a `Languages` row built from `languages`.
 - **References:** `references` entries with `name`, `reference` (affiliation),
   `email` and `url`.
+- **Hiding entries from the PDF only:** `education` and `awards` entries with
+  `"hideInPdf": true` are left out of the PDF. The website still shows them.

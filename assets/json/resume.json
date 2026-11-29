@@ -6,7 +6,7 @@
     "email": "sohamkorade.jnvkk@gmail.com",
     "phone": "",
     "url": "https://sohamkorade.github.io",
-    "summary": "Computer Science graduate from IIIT Hyderabad and Product Software Engineer at Nowon AG, working at the intersection of Music AI and software engineering. Research interests include Music Information Retrieval, music representation learning, computational musicology, microtonality, and music perception, with publications at ISMIR and ICASSP.",
+    "summary": "Computer Science graduate from IIIT Hyderabad and currently a Product Software Engineer at Nowon AG, working at the intersection of Music AI and software engineering. Research interests include Music Information Retrieval, music representation learning, computational musicology, microtonality, and music perception, with publications at ISMIR and ICASSP.",
     "location": {
       "address": "Bengaluru, India",
       "postalCode": "",
@@ -66,6 +66,7 @@
       "position": "Undergraduate Student Researcher",
       "url": "https://www.iiit.ac.in/",
       "startDate": "2023-05",
+      "endDate": "2026-03",
       "location": "Hyderabad, India and Remote",
       "summary": "Advisor: Prof. Bapi Raju",
       "topics": [
@@ -80,8 +81,7 @@
           "title": "Semantic Network Analysis",
           "highlights": [
             "Collaborated on research investigating semantic memory and verbal fluency in patients with brain disorders in collaboration with Apollo Hospitals.",
-            "Developed web-based data collection tools and custom algorithms for constructing directed, weighted semantic networks from experimental responses.",
-            "Conducted extensive computational analysis using graph-theoretic measures and generated network visualizations for research analysis."
+            "Developed web-based data collection tools and custom algorithms for constructing directed, weighted semantic networks from experimental responses and generated network visualizations for research analysis."
           ]
         },
         {
@@ -195,6 +195,7 @@
       "url": "",
       "area": "Physical Sciences",
       "studyType": "CBSE Class XII",
+      "hideInPdf": true,
       "startDate": "2019",
       "endDate": "2021",
       "score": "97.2%",
@@ -245,10 +246,10 @@
     {
       "name": "Shruti",
       "category": "music",
-      "summary": "Developed an interactive platform for pitch detection and monitoring from audio files and microphone input, with live note transcription and raga identification. Supports configurable raga detection methods, note bucketing and analysis chunk sizes; multiple solmization systems and temperaments; and pitch-matching feedback for vocal practice. Includes waveform-based pitch synthesis and real-time visualisation of scale and raga note structures.",
+      "summary": "Developed an interactive playground for pitch detection and monitoring from audio files and microphone input, with live note transcription and raga identification. Supports configurable raga detection methods, note bucketing and analysis chunk sizes; multiple solmization systems and temperaments; and pitch-matching feedback for vocal practice. Includes selectable waveform synthesis and real-time visualisation of scale and raga note structures overlaid on the pitch graph.",
       "url": "https://github.com/sohamkorade/shruti",
       "links": [
-        { "text": "interactive platform", "url": "https://sohamapps.rf.gd/shruti/" }
+        { "text": "interactive playground", "url": "https://sohamapps.rf.gd/shruti/" }
       ]
     },
     {
@@ -442,12 +443,14 @@
     {
       "title": "Regional Mathematical Olympiad (RMO)",
       "category": "honor",
+      "hideInPdf": true,
       "date": "2019-08",
       "summary": "Qualified through the Pre-Regional Mathematical Olympiad (PRMO)."
     },
     {
       "title": "National Talent Search Examination (NTSE) Stage 1",
       "category": "honor",
+      "hideInPdf": true,
       "date": "2018-11",
       "summary": "Qualified through the NTSE Stage 1."
     }

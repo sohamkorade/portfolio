@@ -241,6 +241,11 @@ def fmt_range(start, end, open_ended_is_present=True):
     return s or e
 
 
+def pdf_visible(items):
+    """Drop entries marked "hideInPdf": true. The website still shows them."""
+    return [item for item in items if not item.get("hideInPdf")]
+
+
 def with_dates(items, dates_fn):
     out = []
     for item in items:
@@ -270,7 +275,7 @@ def build_context(data):
 
     work = with_dates(data.get("work", []),
                       lambda w: fmt_range(w.get("startDate", ""), w.get("endDate", "")))
-    education = with_dates(data.get("education", []),
+    education = with_dates(pdf_visible(data.get("education", [])),
                            lambda e: fmt_range(e.get("startDate", ""), e.get("endDate", "")))
     volunteer = with_dates(data.get("volunteer", []),
                            lambda v: fmt_range(v.get("startDate", ""), v.get("endDate", "")))
@@ -280,7 +285,7 @@ def build_context(data):
     talks = with_dates(
         sorted(data.get("talks", []), key=lambda t: t.get("date", ""), reverse=True),
         lambda t: fmt_month(t.get("date", "")))
-    awards = with_dates(data.get("awards", []),
+    awards = with_dates(pdf_visible(data.get("awards", [])),
                         lambda a: fmt_month(a.get("date", "")))
 
     # Spoken languages are listed as the last skills row, like the model CV.
