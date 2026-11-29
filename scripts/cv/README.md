@@ -27,8 +27,10 @@ committed.
    `fontspec` (which needs `luaotfload`), `charter` (Bitstream Charter, with
    its font files), `geometry`, `fancyhdr`, `hyperref` and `color`. A full TeX
    Live install includes all of them.
-3. **One font installed on the system** (not a TeX package), loaded by name:
-   `FontAwesome` (Font Awesome **4.7**, used for the header icons).
+3. **Two fonts installed on the system** (not TeX packages), loaded by name:
+   `FontAwesome` (Font Awesome **4.7**, used for the header icons) and
+   `Liberation Serif` (used for the plus sign, because Charter's own plus is
+   a cap-height operator).
 
    The icon code points in `ICONS` in `build_cv.py` are Font Awesome 4.7 code
    points, so a different icon font needs different codes. The body font is

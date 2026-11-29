@@ -2,6 +2,9 @@
 \documentclass[10pt,a4paper]{article}
 \usepackage{fontspec}% only used to load the system icon font below
 \newfontfamily\FA{FontAwesome}
+% Charter's "+" is a cap-height operator, so "C++" looks like two math pluses.
+\newfontfamily\textplusfont{Liberation Serif}
+\newcommand{\textplus}{{\textplusfont+}}
 % Charter BT for the text. Selected after fontspec, which would otherwise reset the default font.
 \usepackage[T1]{fontenc}
 \usepackage{charter}

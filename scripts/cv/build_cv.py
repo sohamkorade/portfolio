@@ -65,6 +65,7 @@ LATEX_UNICODE = {
     "\u2077": r"$^{7}$",
     "\u2078": r"$^{8}$",
     "\u2079": r"$^{9}$",
+    "\u03c1": r"$\rho$",   # Greek rho; Charter has no Greek
 }
 
 
@@ -76,6 +77,8 @@ def tex_escape(value):
     for ch in str(value):
         if ch in LATEX_SPECIAL:
             out.append(LATEX_SPECIAL[ch])
+        elif ch == "+":
+            out.append(r"\textplus{}")
         elif ch in LATEX_UNICODE:
             out.append(LATEX_UNICODE[ch])
         else:
