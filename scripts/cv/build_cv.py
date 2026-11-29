@@ -273,7 +273,7 @@ def build_context(data):
             contacts.append({"icon": ICONS[network], "url": profile["url"],
                              "label": short_url(profile["url"])})
 
-    work = with_dates(data.get("work", []),
+    work = with_dates(pdf_visible(data.get("work", [])),
                       lambda w: fmt_range(w.get("startDate", ""), w.get("endDate", "")))
     education = with_dates(pdf_visible(data.get("education", [])),
                            lambda e: fmt_range(e.get("startDate", ""), e.get("endDate", "")))
@@ -283,7 +283,7 @@ def build_context(data):
         sorted(data.get("publications", []), key=lambda p: p.get("releaseDate", ""), reverse=True),
         lambda p: fmt_month(p.get("releaseDate", "")))
     talks = with_dates(
-        sorted(data.get("talks", []), key=lambda t: t.get("date", ""), reverse=True),
+        sorted(pdf_visible(data.get("talks", [])), key=lambda t: t.get("date", ""), reverse=True),
         lambda t: fmt_month(t.get("date", "")))
     awards = with_dates(pdf_visible(data.get("awards", [])),
                         lambda a: fmt_month(a.get("date", "")))

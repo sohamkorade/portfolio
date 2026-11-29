@@ -200,8 +200,7 @@
 <% if volunteer %>
 \cvsection{Volunteering and Service}
 <% for v in volunteer %>
-\cventry{<% if v.url %>\cvlink{<<v.url|url>>}{<<v.organization|tex>>}<% else %><<v.organization|tex>><% endif %>}{<<v.dates|tex>>}{<<v.position|tex>>}{}
-\vspace{3pt}
+\cvrow{<% if v.url %>\cvlink{<<v.url|url>>}{<<v.organization|tex>>}<% else %><<v.organization|tex>><% endif %>, <<v.position|tex>>}{<<v.dates|tex>>}
 <% endfor %>
 <% endif %>
 

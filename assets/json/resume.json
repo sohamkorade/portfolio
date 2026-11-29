@@ -6,7 +6,7 @@
     "email": "sohamkorade.jnvkk@gmail.com",
     "phone": "",
     "url": "https://sohamkorade.github.io",
-    "summary": "Computer Science graduate from IIIT Hyderabad and currently a Product Software Engineer at Nowon AG, working at the intersection of Music AI and software engineering. Research interests include Music Information Retrieval, music representation learning, computational musicology, microtonality, and music perception, with publications at ISMIR and ICASSP.",
+    "summary": "Computer Science graduate from IIIT Hyderabad and currently a Product Software Engineer at Nowon AG, working at the intersection of Music AI and software engineering. Research interests include Music Information Retrieval, music representation learning, computational musicology, and microtonality, with publications at ISMIR and ICASSP.",
     "location": {
       "address": "Bengaluru, India",
       "postalCode": "",
@@ -73,8 +73,7 @@
         {
           "title": "Computational Neuroscience",
           "highlights": [
-            "Investigated computational models of brain responses to natural visual scenes using the Natural Scenes Dataset (NSD).",
-            "Conducted an extensive literature review and comparative analysis of top-performing Algonauts 2023 Challenge submissions, examining memory-based architectures, transformers, and ensemble models."
+            "Investigated computational models of brain responses to natural visual scenes using the Natural Scenes Dataset (NSD), and compared top-performing Algonauts 2023 Challenge submissions across memory-based architectures, transformers, and ensemble models."
           ]
         },
         {
@@ -88,24 +87,14 @@
           "title": "Grapholinguistics and Cognitive Science",
           "highlights": [
             "Investigated the relationship between graphemic complexity and orthographic neighborhood size in Telugu writing systems.",
-            "Implemented image-processing algorithms using Python and OpenCV to quantify graphemic complexity.",
-            "Developed algorithms for orthographic neighbor generation.",
+            "Implemented Python and OpenCV image-processing algorithms to quantify graphemic complexity and generate orthographic neighbors.",
             "Presented findings at Grapholinguistics in the 21st Century 2024."
           ]
         },
         {
           "title": "Chess and Cognition",
           "highlights": [
-            "Investigated cognitive factors influencing chess puzzle difficulty for human players.",
-            "Developed machine learning models using PyTorch and handcrafted features derived from board positions, tactical complexity, branching factor, and solution depth to model puzzle difficulty using the Lichess dataset.",
-            "Co-authored an unpublished research manuscript, \"Chess as a Testbed for Cognitive Complexity.\""
-          ]
-        },
-        {
-          "title": "Research Collaboration and Internal Peer Review",
-          "highlights": [
-            "Collaborated with faculty and interdisciplinary research teams across cognitive science, linguistics, and computational modelling.",
-            "Reviewed research manuscripts and reports authored by fellow lab members, providing structured written feedback to the Principal Investigator (PI) on research methodology, technical implementation, analysis, and presentation."
+            "Modelled chess puzzle difficulty for human players with PyTorch models over board-position features (tactical complexity, branching factor, solution depth) on the Lichess dataset; co-authored an unpublished manuscript, \"Chess as a Testbed for Cognitive Complexity.\""
           ]
         }
       ],
@@ -156,6 +145,7 @@
     {
       "name": "Walmart Global Tech",
       "category": "industry",
+      "hideInPdf": true,
       "position": "SDE Intern",
       "url": "https://tech.walmart.com/content/walmart-global-tech/en_us.html",
       "startDate": "2024-05",
@@ -209,7 +199,7 @@
   "skills": [
     {
       "name": "Programming",
-      "keywords": ["Python", "C++", "Java", "JavaScript", "TypeScript", "C", "SQL", "Bash", "Kotlin", "x86 Assembly"]
+      "keywords": ["Python", "C++", "Java", "JavaScript", "TypeScript", "C", "SQL", "Bash", "Kotlin", "x86 Assembly", "Arduino"]
     },
     {
       "name": "Backend & APIs",
@@ -221,19 +211,19 @@
     },
     {
       "name": "ML & Data Science",
-      "keywords": ["PyTorch", "Scikit-learn", "NumPy", "Pandas", "Matplotlib", "Jupyter"]
+      "keywords": ["PyTorch", "Scikit-learn", "NumPy", "Pandas", "Matplotlib", "Jupyter", "LaTeX"]
     },
     {
       "name": "Cloud & DevOps",
-      "keywords": ["AWS", "Docker", "Kubernetes", "Terraform", "CI/CD", "Linux"]
+      "keywords": ["AWS", "Docker", "Kubernetes", "Terraform", "CI/CD", "Linux", "Git"]
     },
     {
       "name": "Databases",
       "keywords": ["MongoDB", "Firebase", "PostgreSQL"]
     },
     {
-      "name": "Others",
-      "keywords": ["Git", "JIRA", "LaTeX", "MIDI", "Arduino"]
+      "name": "Audio & Music Technology",
+      "keywords": ["MIDI", "Web Audio API", "Tone.js", "Web MIDI API", "Librosa", "FFmpeg"]
     }
   ],
   "projects": [
@@ -407,7 +397,8 @@
     {
       "title": "How Do Computers See Music? (vs Humans)",
       "event": "Music Workshop, IIIT Hyderabad",
-      "date": "2025-10-03"
+      "date": "2025-10-03",
+      "hideInPdf": true
     }
   ],
   "awards": [
