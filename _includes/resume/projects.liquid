@@ -17,12 +17,23 @@
           </div>
         {% endif %}
         <div class="{% if content.startDate != blank %}col-xs-10 cl-sm-10 col-md-10{% else %}col-12{% endif %} mt-2 mt-md-0">
-          <h6 class="title font-weight-bold ml-1 ml-md-4">{{ content.name }}</h6>
           {% assign summary = content.summary %}
           {% for link in content.links %}
-            {% capture anchor %}<a href="{{ link.url }}">{{ link.text }}</a>{% endcapture %}
+            {% capture anchor %}<a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.text }}</a>{% endcapture %}
             {% assign summary = summary | replace: link.text, anchor %}
           {% endfor %}
+          <h6 class="title font-weight-bold ml-1 ml-md-4">
+            {% if content.url != blank %}
+              <a href="{{ content.url }}" target="_blank" rel="noopener noreferrer">{{ content.name }}</a>
+            {% else %}
+              {{ content.name }}
+            {% endif %}
+            {% for link in content.links %}
+              {% unless content.name contains link.text or content.summary contains link.text %}
+                (<a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.text }}</a>)
+              {% endunless %}
+            {% endfor %}
+          </h6>
           <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem; font-style: italic">{{ summary }}</h6>
           <ul class="items">
             {% for item in content.highlights %}

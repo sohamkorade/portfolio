@@ -95,7 +95,10 @@ upstream TeX Live. See `/usr/share/doc/texlive-base/README.tlmgr-on-Debian.md`.
   `topics` entry (`{title, highlights}`, shown as a bold title with bullets)
   Research entries also print `summary` after the position (for example the
   supervisor); industry entries do not print it, so text only there is not shown.
-  Locations are printed in italics on the right of each entry's subtitle line. Education links its highlights and projects link their summary.
+  Locations are printed in italics on the right of each entry's subtitle line.
+  Education links its highlights. A project's `url` links its name. `links`
+  still apply to the summary, and a link whose text appears in neither the
+  name nor the summary is printed after the name.
 - **Projects:** grouped into subsections by `category` (`music`, `machine-learning`,
   or `systems`, see `PROJECT_GROUPS` in `build_cv.py`). An unknown category stops the build.
 - **Publications:** `url` links the title, `venueUrl` links the venue, and

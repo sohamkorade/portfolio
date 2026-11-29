@@ -79,6 +79,13 @@
     \setlength{\leftmargin}{2.5em}\setlength{\labelwidth}{1.5em}\setlength{\labelsep}{0.5em}}}{%
   \end{list}}
 
+<% macro spare(name, summary, links) %>
+<% for link in links or [] %>
+<% if link.text not in (name or '') and link.text not in (summary or '') %>
+ (\href{<<link.url|url>>}{<<link.text|tex>>})<% endif %>
+<% endfor %>
+<% endmacro %>
+
 <% macro bullets(items, links=None) %>
 <% if items %>
 \begin{cvsubitems}
@@ -178,7 +185,7 @@
 \cvsubsection{<<group.title|tex>>}
 \begin{cvitems}
 <% for p in group.entries %>
-  \item \textbf{<<p.name|tex>>}. <<p.summary|linkify(p.links)>>
+  \item \textbf{<% if p.url %>\href{<<p.url|url>>}{<<p.name|tex>>}<% else %><<p.name|tex>><% endif %>}<<spare(p.name, p.summary, p.links)>>. <<p.summary|linkify(p.links)>>
 <% endfor %>
 \end{cvitems}
 <% endfor %>
