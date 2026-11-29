@@ -110,6 +110,30 @@ layout: default
             </div>
             {% continue %}
           {% endif %}
+          {% if data[0] == 'awards' %}
+            {% assign funding_items = data[1] | where: 'category', 'funding' %}
+            {% assign award_items = data[1] | where: 'category', 'award' %}
+            {% assign honor_items = data[1] | where: 'category', 'honor' %}
+            <a class="anchor" id="awards"></a>
+            <div class="card mt-3 p-3">
+              <h3 class="card-title font-weight-medium">Achievements</h3>
+              <div>
+                {% if funding_items.size > 0 %}
+                  <h5 class="font-weight-bold mt-3 mb-0">Funding and Grants</h5>
+                  {% include resume/awards.liquid items=funding_items %}
+                {% endif %}
+                {% if award_items.size > 0 %}
+                  <h5 class="font-weight-bold mt-3 mb-0">Awards</h5>
+                  {% include resume/awards.liquid items=award_items %}
+                {% endif %}
+                {% if honor_items.size > 0 %}
+                  <h5 class="font-weight-bold mt-3 mb-0">Other Honors</h5>
+                  {% include resume/awards.liquid items=honor_items %}
+                {% endif %}
+              </div>
+            </div>
+            {% continue %}
+          {% endif %}
           {% if data[0] == 'work' %}
             {% assign research_items = data[1] | where: 'category', 'research' %}
             {% assign industry_items = data[1] | where: 'category', 'industry' %}
@@ -152,8 +176,6 @@ layout: default
                   {% include resume/work.liquid %}
                 {% when 'volunteer' %}
                   {% include resume/volunteer.liquid %}
-                {% when 'awards' %}
-                  {% include resume/awards.liquid %}
                 {% when 'skills' %}
                   {% include resume/skills.liquid %}
                 {% when 'publications' %}

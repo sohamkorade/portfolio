@@ -1,5 +1,10 @@
 <ul class="card-text font-weight-light list-group list-group-flush">
-  {% for content in data[1] %}
+  {% if include.items %}
+    {% assign awards = include.items | sort: 'date' | reverse %}
+  {% else %}
+    {% assign awards = data[1] | sort: 'date' | reverse %}
+  {% endif %}
+  {% for content in awards %}
     <li class="list-group-item">
       <div class="row">
         {% if content.date != blank %}
@@ -9,7 +14,11 @@
         {% endif %}
         <div class="{% if content.date != blank %}col-xs-10 cl-sm-10 col-md-10{% else %}col-12{% endif %} mt-2 mt-md-0">
           <h6 class="title font-weight-bold ml-1 ml-md-4">
-            <a href="{{ content.url }}">{{ content.title }}</a>
+            {% if content.url != blank %}
+              <a href="{{ content.url }}" target="_blank" rel="noopener noreferrer">{{ content.title }}</a>
+            {% else %}
+              {{ content.title }}
+            {% endif %}
           </h6>
           <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem">{{ content.awarder }}</h6>
           <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem; font-style: italic">{{ content.summary }}</h6>

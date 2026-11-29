@@ -10,7 +10,11 @@
         {% endif %}
         <div class="{% if content.releaseDate != blank %}col-xs-10 cl-sm-10 col-md-10{% else %}col-12{% endif %} mt-2 mt-md-0">
           <h6 class="title font-weight-bold ml-1 ml-md-4">
-            <a href="{{ content.url }}">{{ content.name }}</a>
+            {% if content.url != blank %}
+              <a href="{{ content.url }}" target="_blank" rel="noopener noreferrer">{{ content.name }}</a>
+            {% else %}
+              {{ content.name }}
+            {% endif %}
           </h6>
           {% if content.authors %}
             <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem">
@@ -29,7 +33,13 @@
               {%- endfor -%}
             </h6>
           {% endif %}
-          <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem">{{ content.publisher }}</h6>
+          <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem">
+            {% if content.venueUrl != blank %}
+              <a href="{{ content.venueUrl }}" target="_blank" rel="noopener noreferrer">{{ content.publisher }}</a>
+            {% else %}
+              {{ content.publisher }}
+            {% endif %}
+          </h6>
           <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem; font-style: italic">{{ content.summary }}</h6>
         </div>
       </div>
