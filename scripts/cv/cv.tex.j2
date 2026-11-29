@@ -131,9 +131,13 @@
   <% endfor %>
 \end{minipage}
 
-<% if summary %>
-\cvsection{Profile}
-<<summary|tex>>
+<% if interests %>
+\cvsection{Research Interests}
+\begin{cvitems}
+<% for i in interests %>
+  \item \textbf{<<i.name|tex>>}: <<i.keywords|join(', ')|tex>>
+<% endfor %>
+\end{cvitems}
 <% endif %>
 
 <% if education %>
@@ -209,15 +213,6 @@
 \begin{cvitems}
 <% for s in skills %>
   \item \textbf{<<s.name|tex>>}: <<s.keywords|join(', ')|tex>>
-<% endfor %>
-\end{cvitems}
-<% endif %>
-
-<% if interests %>
-\cvsection{Interests}
-\begin{cvitems}
-<% for i in interests %>
-  \item \textbf{<<i.name|tex>>}: <<i.keywords|join(', ')|tex>>
 <% endfor %>
 \end{cvitems}
 <% endif %>

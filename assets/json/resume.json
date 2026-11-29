@@ -6,7 +6,6 @@
     "email": "sohamkorade.jnvkk@gmail.com",
     "phone": "",
     "url": "https://sohamkorade.github.io",
-    "summary": "Computer Science graduate from IIIT Hyderabad and currently a Product Software Engineer at Nowon AG, working at the intersection of Music AI and software engineering. Research interests include Music Information Retrieval, music representation learning, computational musicology, and microtonality, with publications at ISMIR and ICASSP.",
     "location": {
       "address": "Bengaluru, India",
       "postalCode": "",
@@ -500,7 +499,7 @@
   "interests": [
     {
       "name": "Music & Technology",
-      "keywords": ["Computational musicology", "Music Information Retrieval", "Indian classical music", "Audio-AI", "Representation Learning"]
+      "keywords": ["Music Information Retrieval", "Music representation learning", "Computational musicology", "Microtonality", "Indian classical music", "Audio-AI"]
     },
     {
       "name": "Chess",
