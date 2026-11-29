@@ -35,7 +35,7 @@
         {
           "title": "Microtonal Music Understanding and Generation",
           "highlights": [
-            "Investigating effective symbolic representations and deep learning approaches, with an initial focus on Turkish Makam",
+            "Evaluating pretrained music foundation models (Moonbeam, EMT, ARIA) for Turkish-Ottoman Makam recognition against established non-neural baselines, with layer-wise representation analysis and investigation of low-resource adaptation strategies.",
             "Developed a lossless intermediate-representation (IR) based music conversion library for symbolic microtonal music supporting bidirectional conversion across MIDI, MusicXML, ABC, Humdrum, and SymbTr-txt formats."
           ]
       }
