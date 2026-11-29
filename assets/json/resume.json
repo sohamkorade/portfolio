@@ -296,9 +296,9 @@
       "summary": "Investigated neural network loss landscapes in VGG and ResNet architectures to study the effects of model architecture and training on optimisation and generalisation."
     },
     {
-      "name": "JEE Advanced Rank Cutoff Visualiser",
+      "name": "JEE Advanced Rank Cutoff Visualizer",
       "category": "machine-learning",
-      "summary": "Built an interactive tool to explore, filter, and analyse institute-wise admission cutoff trends (2016–2023). Scraped data using Bash, processed it with Pandas, and visualised results using D3.js."
+      "summary": "Built an interactive tool to explore, filter, and analyse institute-wise admission cutoff trends (2016–2023). Scraped data using Bash, processed it with Pandas, and visualized results using D3.js."
     },
     {
       "name": "Racket Compiler",
