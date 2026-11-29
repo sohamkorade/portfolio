@@ -29,10 +29,10 @@
 % Accent-coloured FontAwesome glyph in a fixed-width box (argument: hex code point).
 \newcommand{\cvicon}[1]{\makebox[1.3em][c]{\color{accent}\FA\symbol{"#1}}}
 \newcommand{\cvsection}[1]{%
-  \vspace{10pt}\par
+  \vspace{8pt}\par
   {\color{accent}\large\scshape #1}\par\nopagebreak[4]
   \vspace{-7pt}\nopagebreak[4]\rule{\linewidth}{0.4pt}\par\nopagebreak[4]
-  \vspace{4pt}\nopagebreak[4]}
+  \vspace{2pt}\nopagebreak[4]}
 
 \newcommand{\cvsubsection}[1]{%
   \vspace{4pt}\par\noindent\textbf{#1}\par\nopagebreak[4]\vspace{2pt}\nopagebreak[4]}
@@ -46,7 +46,7 @@
   \vspace{2pt}}
 
 % Space between consecutive entries.
-\newcommand{\cvgap}{\vspace{5pt}}
+\newcommand{\cvgap}{\vspace{3pt}}
 
 % One bulleted line with a right-aligned date; wrapped lines hang under the text.
 \newcommand{\cvrow}[2]{%
@@ -61,7 +61,7 @@
 % Lists use \begin{list} directly: its setup argument runs before LaTeX reads \topsep.
 \newenvironment{cvitems}{%
   \begin{list}{\textbullet}{%
-    \setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}%
+    \setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}%
     \setlength{\leftmargin}{1.2em}\setlength{\labelwidth}{0.8em}\setlength{\labelsep}{0.4em}}}{%
   \end{list}}
 
