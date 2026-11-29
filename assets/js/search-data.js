@@ -163,6 +163,11 @@ ninja.data = [{
           description: "Show word etymology tree. Uses wiktionary data.  JavaScript Cytoscape.js Python",
           section: "Projects",handler: () => {
               window.location.href = "/portfolio/projects/etymology/";
+            },},{id: "projects-gamaka",
+          title: 'Gamaka',
+          description: "Touch-based pitch-control interface that records your pitch trajectory as you slide between notes, with optional tilt control.  JavaScript Web Audio API Bootstrap",
+          section: "Projects",handler: () => {
+              window.location.href = "/portfolio/projects/gamaka/";
             },},{id: "projects-game-of-life",
           title: 'Game of Life',
           description: "This is a simple implementation of Conway&#39;s Game of Life in JavaScript using canvas to render the cells.  JavaScript",
